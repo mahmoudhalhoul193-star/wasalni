@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وصلني | اطلب توصيل الآن</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Cairo",Arial,sans-serif;background:#f6f6f6;color:#222}
+    header{background:#ff5a00;color:#fff;padding:20px;text-align:center;font-size:22px;font-weight:bold}
+    .container{max-width:1100px;margin:auto;padding:20px}
+    .card{background:#fff;border-radius:20px;padding:25px;margin-bottom:25px}
+    h1,h2{margin-top:0}
+    .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+    .type{background:#f9f9f9;border-radius:15px;padding:20px;text-align:center;cursor:pointer;border:2px solid transparent}
+    .type.active{border-color:#ff5a00;background:#fff}
+    input,textarea,button{width:100%;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #ccc;font-family:inherit;font-size:15px}
+    button{background:#ff5a00;color:#fff;border:none;font-size:16px;font-weight:bold;cursor:pointer}
+    .drivers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+    .driver{background:#fff;border-radius:15px;padding:15px;text-align:center}
+    .driver a{display:block;margin-top:10px;background:#25d366;color:#fff;padding:10px;border-radius:10px;text-decoration:none}
+    footer{text-align:center;padding:20px;color:#777;font-size:14px}
+  </style>
+</head>
+<body>
+
+<header>وصلني – اطلب توصيلك بسهولة</header>
+
+<div class="container">
+
+  <!-- طلب العميل -->
+  <div class="card">
+    <h1>اطلب توصيل الآن</h1>
+    <div class="types">
+      <div class="type active" data-type="مطعم">🍔 مطعم</div>
+      <div class="type" data-type="متجر">🛒 متجر</div>
+      <div class="type" data-type="شخصي">📦 شخصي</div>
+    </div>
+    <form id="orderForm">
+      <input id="cname" placeholder="اسمك" required>
+      <input id="cphone" placeholder="رقمك" required>
+      <textarea id="cdetails" placeholder="تفاصيل الطلب"></textarea>
+      <button>إظهار السائقين المتاحين</button>
+    </form>
+  </div>
+
+  <!-- السائقين -->
+  <div class="card">
+    <h2>اختر السائق وتواصل معه مباشرة</h2>
+    <div class="drivers">
+      <div class="driver">
+        <strong>🚚 أحمد</strong>
+        <a id="d1" target="_blank">تواصل مع السائق</a>
+      </div>
+      <div class="driver">
+        <strong>🚚 محمد</strong>
+        <a id="d2" target="_blank">تواصل مع السائق</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- تسجيل السائق -->
+  <div class="card">
+    <h2>تسجيل سائق</h2>
+    <p>خاص بالسائقين فقط</p>
+    <form onsubmit="alert('تم التسجيل (نسخة MVP)');return false;">
+      <input placeholder="اسم السائق" required>
+      <input placeholder="رقم واتساب السائق" required>
+      <button>تسجيل</button>
+    </form>
+  </div>
+
+  <!-- مشاركة الموقع -->
+  <div class="card">
+    <h2>مشاركة الموقع</h2>
+    <p>انسخ الرابط وشاركه مع العملاء:</p>
+    <input type="text" id="siteLink" value="https://example.com" readonly onclick="this.select()" style="cursor:pointer">
+  </div>
+
+</div>
+
+<footer>© 2025 وصلني – MVP</footer>
+
+<script>
+  let type='مطعم';
+  document.querySelectorAll('.type').forEach(t=>{
+    t.onclick=()=>{
+      document.querySelectorAll('.type').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      type=t.dataset.type;
+    }
+  });
+
+  document.getElementById('orderForm').onsubmit=function(e){
+    e.preventDefault();
+    const name=document.getElementById('cname').value;
+    const phone=document.getElementById('cphone').value;
+    const details=document.getElementById('cdetails').value;
+    const msg=`طلب توصيل%0Aالنوع:${type}%0Aالاسم:${name}%0Aرقم:${phone}%0Aالتفاصيل:${details}`;
+
+    // أرقام واتساب السائقين (غيرها بأرقام السائقين الفعلية)
+    document.getElementById('d1').href=`https://wa.me/201111111111?text=${msg}`;
+    document.getElementById('d2').href=`https://wa.me/201222222222?text=${msg}`;
+  }
+</script>
+
+</body>
+</html>
